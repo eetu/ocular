@@ -12,11 +12,20 @@ system; first **Python**-backed app and first **Svelte** frontend.
 backend/         Python FastAPI + picamera2 (Pi) / synthetic source (dev), SQLite
 frontend/        Svelte 5 + Vite SPA (raw Svelte, not SvelteKit)
 .claude/skills/  ocular-design skill (visual language, brand)
-Dockerfile       multi-stage: node build + Python runtime (picamera2 via apt)
+docs/            user docs: setup on a Pi, configuration + API
+Dockerfile       multi-stage: node build + Python runtime, WITHOUT picamera2
 ```
 
 Per-area instructions in `backend/CLAUDE.md` and `frontend/CLAUDE.md`.
 Backend conventions are the family's `python-service` pattern.
+
+## Deploy
+
+v1 is a sandboxed native systemd service on the Pi (`tasks/ocular.py` + `tasks/camera.py`
+in the [raspi](../raspi) repo), because picamera2 needs `/dev/*` directly. `release.yaml`
+publishes the tarball it installs: backend source + built SPA, as a rolling `main`
+prerelease and pinned `v*` releases. The image is for a later podman-quadlet cutover. Until
+libcamera is wired into it, it serves only the synthetic source.
 
 ## Conventions
 
@@ -30,7 +39,7 @@ Backend conventions are the family's `python-service` pattern.
   the detector + UI on a Mac with no hardware.
 - **Latest-frame only.** Capture thread keeps just the newest frame (no queue
   backlog when encoding/serving lags).
-- **Rebaseable count.** Revolution count persists in SQLite (`revolutions`,
+- **Rebaseable count.** Revolution count persists in SQLite (table `rev`,
   tagged per source); the displayed counter resets via
   `POST /api/detectors/revolution/reset` without dropping history.
 - **Lazy MJPEG.** `GET /stream.mjpg?mask=1` encodes JPEG frames (optional ROI/
@@ -39,11 +48,22 @@ Backend conventions are the family's `python-service` pattern.
 ## Working on this repo
 
 - Backend `:8099` (`OCULAR_BIND`), synthetic source, no picamera2 needed:
-  `cd backend && uv run ocular`.
+  `cd backend && OCULAR_STATE_DIR=data uv run ocular`. The default state dir is
+  `/var/lib/ocular`, which a normal user can't create, and startup then fails.
 - Frontend dev `:5173`: `cd frontend && yarn && yarn dev`; Vite proxies `/api`
   and `/stream.mjpg` to `:8099`.
 - Key env: `OCULAR_BIND`, `OCULAR_STATE_DIR`, `OCULAR_DB`, `OCULAR_CONFIG`,
   `OCULAR_STATIC_DIR`. See `backend/src/ocular/config.py`.
+
+## Known gaps
+
+- `?mask=1` renders with the manual `threshold`, while the detector uses the auto
+  threshold when that is on. The mask then differs from what is counted.
+- `detectors.REGISTRY` is not read anywhere: `Pipeline.__init__` creates
+  `RevolutionDetector` directly, and the config API is revolution-specific.
+- `wheel_circumference_m` has no control in the UI.
+- The synthetic source counts two per sweep with the default config: its bar fills the whole
+  ROI, Otsu returns 0 for a uniform region, and the coverage drops to 0 in the middle.
 
 ## Out of scope (for now)
 
