@@ -68,7 +68,7 @@ class Picamera2Source(CameraSource):
         if self._cam is not None:
             try:
                 self._cam.set_controls({"FrameRate": float(fps)})
-            except Exception as e:  # control may be momentarily unsettable
+            except Exception as e:  # noqa: BLE001  (control may be momentarily unsettable)
                 print(f"ocular: could not set FrameRate={fps}: {e}")
 
     def stop(self) -> None:
@@ -115,7 +115,7 @@ def build_source(cfg: CameraConfig) -> CameraSource:
         import picamera2  # noqa: F401
 
         return Picamera2Source(cfg)
-    except Exception:
+    except Exception:  # noqa: BLE001  (any failure means no usable camera)
         print("ocular: picamera2 unavailable — using synthetic capture source")
         return SyntheticSource(cfg)
 
@@ -164,7 +164,7 @@ class Capture:
                 frame = _rotate(self._source.capture(), self._rotation)
                 with self._lock:
                     self._latest = frame
-            except Exception as e:  # keep the thread alive across transient errors
+            except Exception as e:  # noqa: BLE001  (keep the thread alive across transient errors)
                 print(f"ocular: capture error: {e}")
                 time.sleep(0.2)
 

@@ -45,7 +45,7 @@ class Detector:
         return None
 
 
-from .revolution import RevolutionDetector  # noqa: E402  (after Detector is defined)
+from .revolution import RevolutionDetector  # after Detector is defined
 
 REGISTRY: dict[str, type[Detector]] = {
     RevolutionDetector.name: RevolutionDetector,
