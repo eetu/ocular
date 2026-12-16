@@ -107,9 +107,12 @@ class Pipeline:
         motion / drop to idle_fps when still. The motion timestamp is also what
         the stream encoder uses to pause on a parked scene."""
         small = frame[::_MOTION_STEP, ::_MOTION_STEP].mean(axis=2)
-        if self._prev_small is not None and small.shape == self._prev_small.shape:
-            if float(np.abs(small - self._prev_small).mean()) > _MOTION_EPS:
-                self._last_motion = now
+        if (
+            self._prev_small is not None
+            and small.shape == self._prev_small.shape
+            and float(np.abs(small - self._prev_small).mean()) > _MOTION_EPS
+        ):
+            self._last_motion = now
         self._prev_small = small
         # Whole-scene brightness → blind-guard (lights off → can't see contrast).
         self._scene_brightness = float(small.mean())
