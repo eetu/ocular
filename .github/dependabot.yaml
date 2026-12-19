@@ -22,6 +22,11 @@ updates:
       semver-major-days: 14
       semver-minor-days: 7
       semver-patch-days: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
 
   # docker + github-actions only honour `default-days` — the semver-* keys
   # silently break parsing for these ecosystems, so they're omitted.
