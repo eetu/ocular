@@ -370,12 +370,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lucide/svelte@npm:^1.91.0":
-  version: 1.91.0
-  resolution: "@lucide/svelte@npm:1.91.0"
+"@lucide/svelte@npm:^1.94.0":
+  version: 1.94.0
+  resolution: "@lucide/svelte@npm:1.94.0"
   peerDependencies:
     svelte: ^5
-  checksum: 10c0/e8e0d315ad10906dd9dd6b54d936d946a3873845103b472d42ffda0d6fd73026fd979c96fd6f3c8d228c9419d68b3dc41a5c7e7a76ef649fc6e36cae3a7b017b
+  checksum: 10c0/8c1617adb8d999b192a14697758d41903342764ae22f4dbb960382247d0a7791f90a8f3e17ae0e1bae78c0ae2968759d7f7bb7942a6406ef82cac5f49ff10f8f
   languageName: node
   linkType: hard
 
@@ -1937,7 +1937,7 @@ __metadata:
   resolution: "ocular-frontend@workspace:."
   dependencies:
     "@anarkisti/eslint-config": "npm:^1.1.0"
-    "@lucide/svelte": "npm:^1.91.0"
+    "@lucide/svelte": "npm:^1.94.0"
     "@sveltejs/vite-plugin-svelte": "npm:^7.3.3"
     "@tsconfig/svelte": "npm:^5.0.9"
     eslint: "npm:^10.14.0"
