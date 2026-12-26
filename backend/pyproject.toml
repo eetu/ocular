@@ -6,8 +6,8 @@ requires-python = ">=3.11"
 dependencies = [
   # Plain uvicorn (not [standard]): a loopback, low-QPS appliance on a 1 GB Pi
   # doesn't need uvloop/httptools/websockets/watchfiles. Falls back to asyncio + h11.
-  "fastapi>=0.168.0",
-  "uvicorn>=0.56.0",
+  "fastapi>=0.168.3",
+  "uvicorn>=0.58.0",
   "numpy>=1.26",
   # Pillow does JPEG encode + ROI/overlay drawing — we skip OpenCV entirely
   # (numpy handles the grayscale/threshold the detectors need), one fewer heavy
@@ -31,7 +31,7 @@ dependencies = [
 ocular = "ocular.__main__:main"
 
 [dependency-groups]
-dev = ["ruff>=0.17.7"]
+dev = ["ruff>=0.17.8"]
 
 [tool.uv]
 package = true
